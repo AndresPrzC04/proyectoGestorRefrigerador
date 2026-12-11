@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "author": "Embebido Edge AI Telemetry",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -28.5,
+      "left": -178.2,
+      "attrs": {
+        "temperature": "22.5",
+        "humidity": "50"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_voc",
+      "top": 123.5,
+      "left": -173.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_door",
+      "top": 25.4,
+      "left": 182.4,
+      "attrs": {
+        "color": "blue",
+        "label": "PUERTA"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led",
+      "top": 148.8,
+      "left": 172.8,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_alarm",
+      "top": 111.6,
+      "left": 272.6,
+      "attrs": {
+        "color": "red",
+        "label": "ALARM"
+      }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "dht1:VCC", "esp:3V3.1", "red", [ "v20", "h110" ] ],
+    [ "dht1:SDA", "esp:5", "green", [ "v28", "h118" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v36", "h100" ] ],
+
+    [ "pot_voc:VCC", "esp:3V3.1", "red", [ "v16", "h102" ] ],
+    [ "pot_voc:SIG", "esp:4", "orange", [ "v24", "h112" ] ],
+    [ "pot_voc:GND", "esp:GND.1", "black", [ "v32", "h102" ] ],
+
+    [ "btn_door:1.l", "esp:7", "blue", [ "h-48", "v20" ] ],
+    [ "btn_door:2.l", "esp:GND.2", "black", [ "h-36", "v40" ] ],
+
+    [ "esp:6", "r_led:1", "red", [ "h44", "v60" ] ],
+    [ "r_led:2", "led_alarm:A", "red", [ "h20", "v0" ] ],
+    [ "led_alarm:C", "esp:GND.2", "black", [ "v32", "h-120" ] ]
+  ],
+  "dependencies": {}
+}

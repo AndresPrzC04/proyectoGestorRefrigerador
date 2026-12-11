@@ -1,0 +1,15 @@
+# Configuración de Wokwi para VS Code (extensión oficial Wokwi Simulator)
+# 1. Compila primero con: .\build.ps1 -Mode wokwi
+# 2. En VS Code abre la paleta de comandos (F1) -> "Wokwi: Start Simulator"
+# 3. Para enviar HTTP POST a desktop_app/ corriendo en tu PC (localhost:8000),
+#    habilita el Wokwi IoT Gateway (F1 -> "Wokwi: Enable Private IoT Gateway")
+#    y usa http://host.wokwi.internal:8000/api/v1/telemetry en config.h.
+
+[wokwi]
+version = 1
+firmware = "build/firmware.ino.merged.bin"
+elf = "build/firmware.ino.elf"
+
+# Opcional: expone la consola Serial de Wokwi por RFC2217 TCP (puerto 4000)
+# para conectar el lector Serial de desktop_app/ contra el simulador.
+# rfc2217ServerPort = 4000

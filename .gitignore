@@ -1,0 +1,54 @@
+# ============================================================================
+# Artefactos de compilación del firmware (Arduino CLI / ESP32-S3 / PlatformIO)
+# ============================================================================
+firmware/build/
+build/
+.pio/
+*.bin
+*.elf
+*.map
+*.hex
+*.eep
+*.uf2
+*.o
+*.d
+*.a
+*.lst
+
+# ============================================================================
+# Credenciales y configuración local sensible
+# ============================================================================
+firmware/secrets.h
+.env
+.env.*
+!.env.example
+
+# ============================================================================
+# Aplicación de escritorio (Python / Node / Bases de datos locales)
+# ============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+dist/
+node_modules/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# ============================================================================
+# Archivos temporales de editores y sistema operativo
+# ============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
