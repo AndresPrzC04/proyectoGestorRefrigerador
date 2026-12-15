@@ -100,14 +100,14 @@
   #endif
 #else
   #ifndef WIFI_SSID
-  #define WIFI_SSID             "IZZI-30E3"
+  #define WIFI_SSID             "ASUSTUFA15 3718"
   #endif
   #ifndef WIFI_PASS
-  #define WIFI_PASS             "kFuQqCa7"
+  #define WIFI_PASS             "9@2pM903"
   #endif
   #define WIFI_CHANNEL          0   // Escaneo automático de canal en hardware físico
   #ifndef SERVER_TELEMETRY_URL
-  #define SERVER_TELEMETRY_URL  "http://192.168.1.10:8000/api/v1/telemetry"
+  #define SERVER_TELEMETRY_URL  "http://192.168.137.1:8000/api/v1/telemetry"
   #endif
 #endif
 
